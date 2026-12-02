@@ -1,0 +1,24 @@
+[package]
+name = "pilotgrid-model"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "PilotGrid document model: workbooks, sheets, cells, styles, tables, charts"
+
+[lints]
+workspace = true
+
+[features]
+# Counts work for other crates' growth tests (a dev-dependency feature; never enabled in a
+# shipped build).
+test-support = []
+
+[dependencies]
+pilotgrid-core = { workspace = true }
+sha1 = { workspace = true }
+sha2 = { workspace = true }
+pilotgrid-formula = { workspace = true }
+pilotgrid-math = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }

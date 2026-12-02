@@ -1,0 +1,11 @@
+kind = "app"
+categories = ["Office"]
+icon = "assets/app-icon/hicolor/256x256/apps/com.deskpilot.pilotgrid.png"
+
+[linux.x86_64]
+asset = "pilotgrid-{version}-linux-x86_64.tar.gz"
+exec = "pilotgrid-{version}-linux-x86_64/bin/pilotgrid"
+
+[linux.aarch64]
+asset = "pilotgrid-{version}-linux-aarch64.tar.gz"
+exec = "pilotgrid-{version}-linux-aarch64/bin/pilotgrid"

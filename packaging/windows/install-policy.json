@@ -1,0 +1,150 @@
+{
+  "id": "pilotgrid",
+  "name": "PilotGrid",
+  "upgradeCode": "5511327B-F305-41BE-92D0-EB84944E7C4D",
+  "sources": [
+    "pilotgrid.wxs"
+  ],
+  "icon": "assets/app-icon/pilotgrid.ico",
+  "localization": [],
+  "extensions": [],
+  "payloads": [
+    "pilotgrid-cli.exe",
+    "pilotgrid.exe"
+  ],
+  "registry": [
+    [
+      "-1",
+      "Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\pilotgrid.exe",
+      "",
+      "[#PilotgridExe]"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\PilotGrid.Workbook",
+      "",
+      "PilotGrid Workbook"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\PilotGrid.Workbook\\DefaultIcon",
+      "",
+      "\"[#PilotgridExe]\",0"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\PilotGrid.Workbook\\shell\\open\\command",
+      "",
+      "\"[#PilotgridExe]\" \"%1\""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\PilotGrid.TextData",
+      "",
+      "PilotGrid Text Data"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\PilotGrid.TextData\\DefaultIcon",
+      "",
+      "\"[#PilotgridExe]\",0"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\PilotGrid.TextData\\shell\\open\\command",
+      "",
+      "\"[#PilotgridExe]\" \"%1\""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.xlsx\\OpenWithProgids",
+      "PilotGrid.Workbook",
+      "PilotGrid.Workbook"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.xlsm\\OpenWithProgids",
+      "PilotGrid.Workbook",
+      "PilotGrid.Workbook"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.xlsb\\OpenWithProgids",
+      "PilotGrid.Workbook",
+      "PilotGrid.Workbook"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.ods\\OpenWithProgids",
+      "PilotGrid.Workbook",
+      "PilotGrid.Workbook"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.csv\\OpenWithProgids",
+      "PilotGrid.TextData",
+      "PilotGrid.TextData"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.tsv\\OpenWithProgids",
+      "PilotGrid.TextData",
+      "PilotGrid.TextData"
+    ],
+    [
+      "-1",
+      "Software\\PilotGrid\\Capabilities",
+      "ApplicationName",
+      "PilotGrid"
+    ],
+    [
+      "-1",
+      "Software\\PilotGrid\\Capabilities",
+      "ApplicationDescription",
+      "Open-source spreadsheet for .xlsx, CSV and TSV files"
+    ],
+    [
+      "-1",
+      "Software\\PilotGrid\\Capabilities\\FileAssociations",
+      ".xlsx",
+      "PilotGrid.Workbook"
+    ],
+    [
+      "-1",
+      "Software\\PilotGrid\\Capabilities\\FileAssociations",
+      ".xlsm",
+      "PilotGrid.Workbook"
+    ],
+    [
+      "-1",
+      "Software\\PilotGrid\\Capabilities\\FileAssociations",
+      ".csv",
+      "PilotGrid.TextData"
+    ],
+    [
+      "-1",
+      "Software\\PilotGrid\\Capabilities\\FileAssociations",
+      ".tsv",
+      "PilotGrid.TextData"
+    ],
+    [
+      "-1",
+      "Software\\RegisteredApplications",
+      "PilotGrid",
+      "Software\\PilotGrid\\Capabilities"
+    ],
+    [
+      "-1",
+      "Software\\PilotGrid\\Installer",
+      "DesktopShortcut",
+      "[DESKTOPSHORTCUT]"
+    ],
+    [
+      "-1",
+      "Software\\PilotGrid\\Installer",
+      "DesktopShortcutComponent",
+      "#1"
+    ]
+  ],
+  "mode": "dualScope"
+}

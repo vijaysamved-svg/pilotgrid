@@ -1,0 +1,17 @@
+[package]
+name = "pilotgrid-calc"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "PilotGrid calculation engine: dependency graph, recalculation, evaluator, dynamic arrays"
+
+[lints]
+workspace = true
+
+[dependencies]
+pilotgrid-core = { workspace = true }
+pilotgrid-formula = { workspace = true }
+pilotgrid-functions = { workspace = true }
+pilotgrid-numfmt = { workspace = true }
+pilotgrid-model = { workspace = true }
+log = { workspace = true }

@@ -1,0 +1,24 @@
+[package]
+name = "pilotgrid-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "PilotGrid command line: inspect, convert, evaluate, script and serve MCP without a window"
+publish = false
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "pilotgrid-cli"
+path = "src/main.rs"
+
+[dependencies]
+pilotgrid-sandbox = { workspace = true }
+pilotgrid-engine = { workspace = true }
+pilotgrid-mcp = { workspace = true }
+serde_json = { workspace = true }
+log = { workspace = true }
+# `check`: validating the packages PilotGrid writes (content types, relationships).
+zip = { workspace = true }
+quick-xml = { workspace = true }
