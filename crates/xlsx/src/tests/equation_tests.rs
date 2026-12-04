@@ -64,9 +64,9 @@ fn shapes(wb: &Workbook) -> Vec<Shape> {
     wb.sheets[0].shapes.clone()
 }
 
-/// Whether the drawing `d` describes an equation with `src`: `descr="pilotgrid:latex:<16 hex>:src"`.
+/// Whether the drawing `d` describes an equation with `src`: `descr="gridcraft:latex:<16 hex>:src"`.
 fn described(d: &str, src: &str) -> bool {
-    d.match_indices("descr=\"pilotgrid:latex:").any(|(i, m)| {
+    d.match_indices("descr=\"gridcraft:latex:").any(|(i, m)| {
         let rest = &d[i + m.len()..];
         rest.len() > 17
             && rest.as_bytes()[..16].iter().all(u8::is_ascii_hexdigit)
@@ -125,11 +125,11 @@ fn office_math_without_a_source_is_converted_to_latex() {
     // Strip PilotGrid's source, as a file saved by another application would be.
     let name = parts.keys().find(|k| k.starts_with("xl/drawings/drawing")).unwrap().clone();
     let mut d = drawing(&parts);
-    while let Some(a) = d.find(" descr=\"pilotgrid:latex:") {
+    while let Some(a) = d.find(" descr=\"gridcraft:latex:") {
         let b = d[a + 8..].find('"').unwrap() + a + 9;
         d.replace_range(a..b, "");
     }
-    assert!(!d.contains("pilotgrid:latex"));
+    assert!(!d.contains("gridcraft:latex"));
     parts.insert(name, d.into_bytes());
     let (back, _) = read_xlsx(&rezip(&parts)).unwrap();
     let s = shapes(&back);
@@ -221,7 +221,7 @@ fn a_marker_over_garbage_office_math_falls_back_without_panicking() {
     assert_eq!(s[0].text, "x^2");
     // A description whose marker is malformed is not PilotGrid's source: with Office Math the
     // maths is converted; without it the box is text.
-    let d2 = drawing(&unzip(&write_xlsx(&wb).unwrap())).replace("descr=\"pilotgrid:latex:", "descr=\"pilotgrid:latex:zz:");
+    let d2 = drawing(&unzip(&write_xlsx(&wb).unwrap())).replace("descr=\"gridcraft:latex:", "descr=\"gridcraft:latex:zz:");
     parts.insert(name, d2.into_bytes());
     let (back, _) = read_xlsx(&rezip(&parts)).unwrap();
     let s = shapes(&back);
@@ -237,7 +237,7 @@ fn office_math_outside_the_subset_reads_the_fallback() {
     let mut d = drawing(&parts);
     // Another writer: no PilotGrid source, Office Math the reader does not convert,
     // and a fallback text box with its own text.
-    while let Some(a) = d.find(" descr=\"pilotgrid:latex:") {
+    while let Some(a) = d.find(" descr=\"gridcraft:latex:") {
         let b = d[a + 8..].find('"').unwrap() + a + 9;
         d.replace_range(a..b, "");
     }
@@ -319,7 +319,7 @@ fn office_math_beside_text_or_other_math_is_not_an_equation() {
         let parts = unzip(&write_xlsx(&wb).unwrap());
         let name = parts.keys().find(|k| k.starts_with("xl/drawings/drawing")).unwrap().clone();
         let mut d = drawing(&parts);
-        while let Some(a) = d.find(" descr=\"pilotgrid:latex:") {
+        while let Some(a) = d.find(" descr=\"gridcraft:latex:") {
             let b = d[a + 8..].find('"').unwrap() + a + 9;
             d.replace_range(a..b, "");
         }
@@ -388,7 +388,7 @@ fn a_brace_with_scripts_on_both_sides_round_trips() {
     let (back, _) = read_xlsx(&bytes).unwrap();
     assert_eq!(shapes(&back)[0].text, src, "the marker matches its own Office Math, so the source is taken");
     let name = parts.keys().find(|k| k.starts_with("xl/drawings/drawing")).unwrap().clone();
-    while let Some(a) = d.find(" descr=\"pilotgrid:latex:") {
+    while let Some(a) = d.find(" descr=\"gridcraft:latex:") {
         let b = d[a + 8..].find('"').unwrap() + a + 9;
         d.replace_range(a..b, "");
     }
@@ -430,7 +430,7 @@ fn a_text_edit_to_an_equation_without_office_math_reads_back_as_the_edit() {
     let mut parts = unzip(&write_xlsx(&book(vec![equation(1, "B2", "x^2", Color::Auto)])).unwrap());
     let name = parts.keys().find(|k| k.starts_with("xl/drawings/drawing")).unwrap().clone();
     let mut d = drawing(&parts);
-    let markers: Vec<String> = d.match_indices("descr=\"pilotgrid:latex:").map(|(i, m)| d[i + m.len()..i + m.len() + 16].to_string()).collect();
+    let markers: Vec<String> = d.match_indices("descr=\"gridcraft:latex:").map(|(i, m)| d[i + m.len()..i + m.len() + 16].to_string()).collect();
     assert_eq!(markers.len(), 2, "{d}");
     assert_ne!(markers[0], markers[1], "the Choice and the Fallback each carry their own body's marker");
     let (c0, c1) = (d.find("<mc:Choice").unwrap(), d.find("</mc:Choice>").unwrap() + "</mc:Choice>".len());
@@ -488,7 +488,7 @@ fn first_run_green(src: &str, ink: Color, keep_descr: bool) -> Shape {
         false => d.insert_str(close, green),
     }
     if !keep_descr {
-        let a = d.find(" descr=\"pilotgrid:latex:").unwrap();
+        let a = d.find(" descr=\"gridcraft:latex:").unwrap();
         let b = d[a + 8..].find('"').unwrap() + a + 9;
         d.replace_range(a..b, "");
     }
@@ -628,7 +628,7 @@ fn rejected_office_math_without_a_saved_source_keeps_visible_text() {
     let c1 = d.find("</mc:Choice>").unwrap();
     let choice = &d[c0..c1];
     let mut sp = choice[choice.find("<xdr:sp ").unwrap()..].to_string();
-    while let Some(a) = sp.find(" descr=\"pilotgrid:latex:") {
+    while let Some(a) = sp.find(" descr=\"gridcraft:latex:") {
         let b = sp[a + 8..].find('"').unwrap() + a + 9;
         sp.replace_range(a..b, "");
     }

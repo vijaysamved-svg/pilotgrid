@@ -3,7 +3,7 @@
 //!
 //! An equation is written as `mc:AlternateContent`: the `a14` choice is a text box holding the
 //! equation as Office Math (`a14:m`), the fallback the same text box holding the LaTeX as plain
-//! text. Both carry the source in `descr="pilotgrid:latex:…"`, which wins on reading; without it,
+//! text. Both carry the source in `descr="gridcraft:latex:…"`, which wins on reading; without it,
 //! Office Math in the subset `omml` reads is converted back to LaTeX.
 
 use std::fmt::Write as _;
@@ -377,7 +377,7 @@ fn read_text_format(body: Option<&El>) -> ShapeFormat {
 /// The `descr` prefix that carries an equation's LaTeX source, as
 /// `pilotgrid:latex:<marker>:<source>`: the marker is [`crate::omml::body_marker`] of the text
 /// body written beside it, 16 hex digits.
-const LATEX_DESCR: &str = "pilotgrid:latex:";
+const LATEX_DESCR: &str = "gridcraft:latex:";
 
 /// The marker and source of a `pilotgrid:latex:<marker>:<source>` description; `None` for any
 /// other description, a malformed marker or a blank source.
