@@ -13,8 +13,8 @@
 
     <Icon Id="PilotgridIcon.ico" SourceFile="$(var.IconPath)" />
     <Property Id="ARPPRODUCTICON" Value="PilotgridIcon.ico" />
-    <Property Id="ARPURLINFOABOUT" Value="https://github.com/storytold/gridcraft" />
-    <Property Id="ARPURLUPDATEINFO" Value="https://github.com/storytold/gridcraft" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/vijaysamved-svg/pilotgrid" />
+    <Property Id="ARPURLUPDATEINFO" Value="https://github.com/vijaysamved-svg/pilotgrid" />
     <Property Id="ARPHELPLINK" Value="https://github.com/storytold" />
 
     <!-- An explicit command-line value wins. Otherwise retain the previous installation's

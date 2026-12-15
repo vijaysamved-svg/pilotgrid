@@ -323,11 +323,11 @@ class NightlyEnabledCallers(unittest.TestCase):
     """Producer and signer run only in their exact context, for the reviewed manual actor."""
 
     GUARDS = {
-        "nightly.yml": "github.repository == 'storytold/pilotgrid' && github.ref == 'refs/heads/main' && "
+        "nightly.yml": "github.repository == 'vijaysamved-svg/pilotgrid' && github.ref == 'refs/heads/main' && "
                        "github.ref_type == 'branch' && (github.event_name == 'schedule' || "
                        "github.event_name == 'workflow_dispatch')",
-        "nightly-dispatch.yml": "github.repository == 'storytold/pilotgrid' && github.event_name == 'workflow_run'",
-        "nightly-sign.yml": "github.repository == 'storytold/pilotgrid' && github.event_name == 'workflow_dispatch' && "
+        "nightly-dispatch.yml": "github.repository == 'vijaysamved-svg/pilotgrid' && github.event_name == 'workflow_run'",
+        "nightly-sign.yml": "github.repository == 'vijaysamved-svg/pilotgrid' && github.event_name == 'workflow_dispatch' && "
                             "github.ref == 'refs/heads/nightly-signer' && github.ref_type == 'branch'",
     }
 
@@ -400,7 +400,7 @@ class NightlyInstalledPolicy(unittest.TestCase):
                     "max_artifact_bytes", "platforms"}
         self.assertEqual(set(self.policy), expected)
         self.assertEqual(self.policy["schema"], "craft-nightly-release-policy/v3")
-        self.assertEqual(self.policy["repository"], "storytold/pilotgrid")
+        self.assertEqual(self.policy["repository"], "vijaysamved-svg/pilotgrid")
         self.assertEqual(self.policy["release_branch"], SIGNER_BRANCH, "the signer runs on its dedicated branch")
         self.assertIs(type(self.policy["repository_id"]), int)
         self.assertGreater(self.policy["repository_id"], 0)
@@ -460,7 +460,7 @@ class NightlyInstalledPolicy(unittest.TestCase):
         candidate = self.policy["candidate_policy"]
         self.assertEqual(set(candidate), {"schema", "epoch", "repository", "branch", "required_workflows", "sonar"})
         self.assertEqual(candidate["schema"], "craft-nightly-candidate-policy/v3")
-        self.assertEqual((candidate["repository"], candidate["branch"]), ("storytold/pilotgrid", "main"))
+        self.assertEqual((candidate["repository"], candidate["branch"]), ("vijaysamved-svg/pilotgrid", "main"))
         self.assertTrue(isinstance(candidate["epoch"], str) and 0 < len(candidate["epoch"]) <= 128)
         rows = candidate["required_workflows"]
         self.assertTrue(rows)
@@ -826,7 +826,7 @@ class NightlySignerBranchTrustClosure(unittest.TestCase):
         producer_name = re.findall(r"(?m)^name: (.+)$", (ROOT / ".github/workflows/nightly.yml").read_text())[0]
         self.assertIn(f"workflows: [{producer_name}]", dispatcher, "dispatcher must match the producer workflow name")
         self.assertIn("refs/heads/" + SIGNER_BRANCH, dispatcher, "dispatcher must target the signer branch")
-        self.assertIn("https://api.github.com/repos/storytold/pilotgrid/actions/workflows/nightly-sign.yml/dispatches",
+        self.assertIn("https://api.github.com/repos/vijaysamved-svg/pilotgrid/actions/workflows/nightly-sign.yml/dispatches",
                       dispatcher, "dispatcher must target pilotgrid nightly-sign.yml")
         self.assertNotIn("false &&", dispatcher, "dispatcher must be enabled for scheduled runs")
         self.assertEqual(json.loads(INSTALLED_POLICY.read_text())["release_branch"], SIGNER_BRANCH)

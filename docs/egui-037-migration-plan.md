@@ -23,7 +23,7 @@ source anchors, baseline inventories and proposed steps below are historical rec
 this status governs current pins and acceptance. Final commit/source/CI bindings are in
 `final-landing/grid-publication0865` in the migration task evidence.
 
-Scope: `storytold/pilotgrid` only. The shared `storytold/craft-libs`, egui fork and winit fork are
+Scope: `vijaysamved-svg/pilotgrid` only. The shared `storytold/craft-libs`, egui fork and winit fork are
 dependencies of this plan, not files this plan changes. Application document models, commands, undo
 semantics, XLSX persistence and UI policy remain owned by PilotGrid.
 
@@ -1298,7 +1298,7 @@ print and capture measurements, and no unresolved blocking unknown above.
 
 The user clarified that reviewed plans remain local and implementation proceeds before publication. The earlier requirement to publish/land this plan first is superseded; pushes and PR publication still require explicit approval.
 
-Canonical `storytold/pilotgrid` `main` for this migration is `b8771d51fb4da60bd48c13cf313d6d6014dc5e66` (the checkout in
+Canonical `vijaysamved-svg/pilotgrid` `main` for this migration is `b8771d51fb4da60bd48c13cf313d6d6014dc5e66` (the checkout in
 `/home/codex/work/CraftApps/egui037-migration-20261022/pilotgrid-implementation`). The earlier
 `bdf8b8cc…` and `ac8da7d4…` SHAs and line anchors above are retained as historical review
 evidence; use `b8771d51fb4da60bd48c13cf313d6d6014dc5e66` and its exact lockfile for current-main integration and paired

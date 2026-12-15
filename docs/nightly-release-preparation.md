@@ -4,11 +4,11 @@
 signer (`nightly-sign.yml`, on the dedicated `nightly-signer` branch) keep only their exact context guards and run when one of the reviewed
 manual actors dispatches them. There is no schedule yet. The installed policy
 [`.github/nightly-signing-policy.json`](../.github/nightly-signing-policy.json) is the v3 policy
-adapted from `storytold/pilotphoto#16594`. `producer_workflow_id` is the registered
+adapted from `storytold/photocraft#16594`. `producer_workflow_id` is the registered
 `nightly.yml` workflow id, read with:
 
 ```bash
-gh api repos/storytold/pilotgrid/actions/workflows/nightly.yml --jq .id
+gh api repos/vijaysamved-svg/pilotgrid/actions/workflows/nightly.yml --jq .id
 ```
 
 The callers pass no platform secrets. The unsigned reusable caller's maximum OIDC/attestation
@@ -61,8 +61,8 @@ any Sonar debt snapshot) before `nightly-signer` is advanced to it.
 
 | Field | Value | Source |
 |---|---|---|
-| `repository_id` | `1408285582` | `gh api repos/storytold/pilotgrid --jq .id` |
-| `producer_workflow_id` | `429713469` | `gh api repos/storytold/pilotgrid/actions/workflows/nightly.yml` (path `.github/workflows/nightly.yml`, state `active`) |
+| `repository_id` | `1408285582` | `gh api repos/vijaysamved-svg/pilotgrid --jq .id` |
+| `producer_workflow_id` | `429713469` | `gh api repos/vijaysamved-svg/pilotgrid/actions/workflows/nightly.yml` (path `.github/workflows/nightly.yml`, state `active`) |
 | `producer_tooling_revision`, `signer_tooling_revision`, `producer_workflow_ref` | `3dee1822…` (the signer Windows fix (#375)) | The callers' pin |
 | `manual_actors` / `automatic_signer_actors` | the five release managers / `[]` | release-managers team (id 19837241) members who can push; equals the producer caller's `manual-actors` |
 | `max_age_seconds`, `max_artifact_bytes` | `86400`, `2147483648` | Go-live checklist |

@@ -147,7 +147,7 @@ the MSI, and zips a portable build.
   the separate silent lifecycle test verifies installation behavior. Normal full UI presents
   the shortcut choice and then completion; cancel/failure and files-in-use dialogs are support
   paths. To review on a maintainer branch, run **Packaging lint** with that branch selected
-  (or `gh workflow run packaging-lint.yml --repo storytold/pilotgrid --ref BRANCH`). No release
+  (or `gh workflow run packaging-lint.yml --repo vijaysamved-svg/pilotgrid --ref BRANCH`). No release
   environment, signing credentials or Rust build is required. Interactive checkbox behavior
   still needs a Windows desktop check; previews alone do not establish that behavior.
 - **Signing:** `packaging/windows/sign.ps1` uses `signtool` with SHA-256 and an RFC 3161
@@ -223,11 +223,11 @@ shows a `::warning::`. Never store these as org- or repo-level Actions secrets (
 `GITHUB_TOKEN` creates the release; only the final job gets `contents: write`.
 
 The repository setup commands, run by an org
-admin. Done for storytold/pilotgrid on 2026-10-07; the `release-managers` team also has write
+admin. Done for vijaysamved-svg/pilotgrid on 2026-10-07; the `release-managers` team also has write
 access to the repo, which its ruleset bypass needs.
 
 ```sh
-REPO=storytold/pilotgrid
+REPO=vijaysamved-svg/pilotgrid
 RMTEAM_ID=19837241   # release-managers team; `gh api orgs/storytold/teams/release-managers --jq .id`
 
 # 1a. release branch from the default branch head
