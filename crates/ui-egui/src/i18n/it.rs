@@ -699,7 +699,6 @@ pub(super) fn translate(text: &str) -> Option<&'static str> {
         "Contributors" => "Collaboratori",
         "Models" => "Modelli",
         "Version {version}" => "Versione {version}",
-        "Join the DeskPilot Discord" => "Unisciti al Discord di DeskPilot",
         "This workbook has no scripts or macros." => "Questa cartella di lavoro non contiene script o macro.",
         "(unnamed)" => "(senza nome)",
         "— VBA project (preserved, not run)" => "— Progetto VBA (conservato, non eseguito)",

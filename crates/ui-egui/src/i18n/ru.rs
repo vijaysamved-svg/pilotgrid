@@ -706,7 +706,6 @@ pub(super) fn translate(text: &str) -> Option<&'static str> {
         "Insert…" => "Вставить…",
         "Interpolation" => "Интерполяция",
         "Interval:" => "Интервал:",
-        "Join the DeskPilot Discord" => "Присоединиться к Discord DeskPilot",
         "Justify" => "По ширине",
         "Keep" => "Оставить",
         "Keep Solver Solution" => "Оставить найденное решение",
