@@ -455,15 +455,16 @@ pub fn font_definitions() -> FontDefinitions {
 /// languages with the same order needs no font rebuild.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum HanOrder {
-    /// Japanese glyph shapes first (the interface is Japanese).
+    /// Japanese glyph shapes first.
     Japanese,
-    /// Simplified Chinese first: the widest Han coverage, for every other interface language.
+    /// Simplified Chinese first: the widest Han coverage, used for every interface language.
     Chinese,
 }
 
 impl HanOrder {
     pub fn of(language: crate::i18n::Language) -> Self {
-        if language == crate::i18n::Language::Ja { Self::Japanese } else { Self::Chinese }
+        let _ = language;
+        Self::Chinese
     }
 }
 

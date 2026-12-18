@@ -263,22 +263,22 @@ mod tests { const T: &[(&str, &str)] = &[("Test only", "x")]; }
 "#;
         let table = r#"
 pub(super) const CORE: &[(&str, &str)] = &[
-    ("Paste", "貼り付け"),
+    ("Paste", "Pegar"),
     (
         "Long \u{2026}",
-        "長い",
+        "Largo",
     ),
 ];
 pub(super) fn translate(text: &str) -> Option<&'static str> { None }
 "#;
         let de = catalog_keys(matched);
         assert_eq!(de.iter().map(String::as_str).collect::<Vec<_>>(), ["Line\nbreak \"quoted\"", "Paste"]);
-        let ja = catalog_keys(table);
-        assert_eq!(ja.iter().map(String::as_str).collect::<Vec<_>>(), ["Long …", "Paste"]);
+        let es = catalog_keys(table);
+        assert_eq!(es.iter().map(String::as_str).collect::<Vec<_>>(), ["Long …", "Paste"]);
 
-        let report = render(&BTreeMap::from([("de".to_owned(), de), ("ja".to_owned(), ja)]));
+        let report = render(&BTreeMap::from([("de".to_owned(), de), ("es".to_owned(), es)]));
         assert!(report.starts_with("i18n-report: 3 interface strings across 2 catalogs"), "{report}");
         assert!(report.contains("  de: 1 missing\n      \"Long …\"\n"), "{report}");
-        assert!(report.contains("  ja: 1 missing\n      \"Line\\nbreak \\\"quoted\\\"\"\n"), "{report}");
+        assert!(report.contains("  es: 1 missing\n      \"Line\\nbreak \\\"quoted\\\"\"\n"), "{report}");
     }
 }

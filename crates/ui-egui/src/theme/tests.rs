@@ -6,8 +6,9 @@ use crate::i18n::Language;
 fn fallback_faces_are_appended_to_every_family() {
     // Structural: whatever loaded, the non-Latin fallback keys must sit at the end of each chain
     // (after the Latin/default fonts) so Latin still wins for Latin text, in the language's order.
-    for han in [HanOrder::Chinese, HanOrder::Japanese] {
-        let language = if han == HanOrder::Japanese { Language::Ja } else { Language::Zh };
+    {
+        let han = HanOrder::Chinese;
+        let language = Language::En;
         let fonts = font_definitions_for_language(language);
         let fb_keys: Vec<String> = fallback_faces(han).into_iter().map(|(k, _)| k.to_string()).filter(|k| fonts.font_data.contains_key(k)).collect();
         if fb_keys.is_empty() {
@@ -166,8 +167,8 @@ fn language_reorders_only_the_han_faces() {
             "sys-symbols-2"
         ]
     );
-    assert_eq!(HanOrder::of(Language::Ja), HanOrder::Japanese);
-    for l in [Language::En, Language::Zh, Language::Ko, Language::Ru, Language::PtBr, Language::De, Language::Cs, Language::Fr, Language::Tr] {
+    // No interface language reorders the Han faces, so switching language never rebuilds fonts.
+    for l in [Language::En, Language::Ko, Language::Ru, Language::PtBr, Language::De, Language::Cs, Language::Fr, Language::Tr] {
         assert_eq!(HanOrder::of(l), HanOrder::Chinese, "{l:?} shares the default order (no font rebuild)");
     }
 }
@@ -204,7 +205,7 @@ fn cjk_fallback_probes_flatpak_fonts_with_the_correct_locale_faces() {
 fn fallback_faces_load_each_file_once() {
     // The region-merged Noto Sans CJK .ttc serves Japanese, Chinese and Hangul; it must be loaded
     // once, not once per script (tens of MB each).
-    for language in [Language::En, Language::Ja] {
+    for language in [Language::En, Language::Ko] {
         let fonts = font_definitions_for_language(language);
         let present: Vec<&Arc<FontData>> = fallback_faces(HanOrder::of(language)).into_iter().filter_map(|(k, _)| fonts.font_data.get(k)).collect();
         for (i, a) in present.iter().enumerate() {
@@ -249,7 +250,7 @@ fn fallback_covers_its_script() {
         // Czech interface labels: every Czech accented letter, in both cases.
         ("ui", candidates(UI), "Příliš žluťoučký kůň úpěl ďábelské ódy ŘŠČŽÝÁÍÉÚŮĚŤĎŇÓ"),
     ];
-    for language in [Language::En, Language::Ja] {
+    for language in [Language::En, Language::Ko] {
         let ctx = egui::Context::default();
         ctx.set_fonts(font_definitions_for_language(language));
         let mut out = ctx.run_ui(egui::RawInput::default(), |_ui| {});

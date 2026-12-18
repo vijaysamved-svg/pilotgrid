@@ -16,7 +16,6 @@ mod es;
 mod es_functions;
 mod fr;
 mod it;
-mod ja;
 mod ko;
 mod nl;
 mod pl;
@@ -28,7 +27,8 @@ mod sr;
 mod tr;
 mod uk;
 mod vi;
-mod zh;
+#[cfg(test)]
+mod core_keys;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
@@ -37,8 +37,6 @@ pub enum Language {
     En,
     Es,
     El,
-    Zh,
-    Ja,
     Ko,
     Ru,
     #[serde(rename = "pt")]
@@ -57,12 +55,10 @@ pub enum Language {
 }
 
 impl Language {
-    pub const ALL: [Self; 19] = [
+    pub const ALL: [Self; 17] = [
         Self::En,
         Self::Es,
         Self::El,
-        Self::Zh,
-        Self::Ja,
         Self::Ko,
         Self::Ru,
         Self::PtBr,
@@ -94,8 +90,6 @@ impl Language {
             Self::En => "English",
             Self::Es => "Español",
             Self::El => "Ελληνικά",
-            Self::Zh => "简体中文",
-            Self::Ja => "日本語",
             Self::Ko => "한국어",
             Self::Ru => "Русский",
             Self::PtBr => "Português (Brasil)",
@@ -119,8 +113,6 @@ impl Language {
             Self::En => "en",
             Self::Es => "es",
             Self::El => "el",
-            Self::Zh => "zh",
-            Self::Ja => "ja",
             Self::Ko => "ko",
             Self::Ru => "ru",
             Self::PtBr => "pt",
@@ -153,8 +145,6 @@ impl Language {
             "en" => Some(Self::En),
             "es" => Some(Self::Es),
             "el" => Some(Self::El),
-            "zh" => Some(Self::Zh),
-            "ja" => Some(Self::Ja),
             "ko" => Some(Self::Ko),
             "ru" => Some(Self::Ru),
             "pt" => Some(Self::PtBr),
@@ -219,8 +209,6 @@ impl Language {
             Self::En => None,
             Self::Es => es::translate(text),
             Self::El => el::translate(text),
-            Self::Ja => ja::translate(text),
-            Self::Zh => zh::translate(text),
             Self::Ko => ko::translate(text),
             Self::Ru => ru::translate(text),
             Self::PtBr => pt::translate(text),
@@ -469,7 +457,7 @@ mod tests {
     #[test]
     fn untranslated_text_falls_back_to_english() {
         let label = |key: &'static str| key.rsplit_once('|').map_or(key, |(_, label)| label);
-        for (english, _) in ja::CORE {
+        for english in core_keys::CORE {
             assert_eq!(Language::En.tr(english), label(english));
         }
         for language in Language::ALL {
@@ -500,7 +488,7 @@ mod tests {
         let placeholders =
             |s: &str| s.split('{').skip(1).filter_map(|rest| rest.split_once('}').map(|(name, _)| name.to_string())).collect::<Vec<_>>();
         for language in Language::ALL {
-            for (english, _) in ja::CORE {
+            for english in core_keys::CORE {
                 let label = english.rsplit_once('|').map_or(*english, |(_, label)| label);
                 let text = language.tr(english);
                 assert_eq!(placeholders(text), placeholders(label), "{language:?}: {english:?} => {text:?}");
@@ -707,7 +695,7 @@ mod tests {
     fn translations_never_show_the_context_prefix() {
         // `tr` returns a found translation as it is, so a catalog that keeps `context|` in its
         // value shows it on screen (File › Options read "Options|Général" in French).
-        let keys = ja::CORE.iter().map(|(english, _)| *english).chain(["Options|General", "Options|Save", "Sheet Options|View"]);
+        let keys = core_keys::CORE.iter().copied().chain(["Options|General", "Options|Save", "Sheet Options|View"]);
         for english in keys {
             for language in Language::ALL {
                 let shown = language.tr(english);
@@ -723,23 +711,23 @@ mod tests {
         assert_eq!(ui.language, Language::En);
         let ui: crate::UiState = serde_json::from_str(r#"{"dark": true, "language": 7}"#).unwrap();
         assert!(ui.dark);
-        let ui: crate::UiState = serde_json::from_str(r#"{"language": "ja"}"#).unwrap();
-        assert_eq!(ui.language, Language::Ja);
+        let ui: crate::UiState = serde_json::from_str(r#"{"language": "ko"}"#).unwrap();
+        assert_eq!(ui.language, Language::Ko);
         assert_eq!(crate::UiState::default().language, Language::En, "the default never reads the host locale");
-        assert_eq!(saved_language(&serde_json::json!({"language": "ja"})), Some(Language::Ja));
+        assert_eq!(saved_language(&serde_json::json!({"language": "ko"})), Some(Language::Ko));
         assert_eq!(saved_language(&serde_json::json!({"language": "xx"})), None);
         assert_eq!(saved_language(&serde_json::json!({})), None);
     }
 
     #[test]
     fn tags_reduce_to_supported_languages() {
-        assert_eq!(Language::from_tag("ja-JP"), Some(Language::Ja));
+        assert_eq!(Language::from_tag("ja-JP"), None, "no Japanese interface");
         assert_eq!(Language::from_tag("en_US"), Some(Language::En));
         assert_eq!(Language::from_tag("es_MX"), Some(Language::Es));
         assert_eq!(Language::from_tag("el-GR"), Some(Language::El));
         assert_eq!(Language::from_tag("el_GR.UTF-8"), Some(Language::El));
         assert_eq!(Language::parse("el"), Some(Language::El));
-        assert_eq!(Language::from_tag("zh-Hans-CN"), Some(Language::Zh));
+        assert_eq!(Language::from_tag("zh-Hans-CN"), None, "no Chinese interface");
         assert_eq!(Language::from_tag("ko-KR"), Some(Language::Ko));
         assert_eq!(Language::from_tag("RU_ru"), Some(Language::Ru));
         assert_eq!(Language::from_tag("de-DE"), Some(Language::De));
@@ -795,7 +783,7 @@ mod tests {
         // applies `Language::system()` itself when `ui.json` names no usable language.
         let restored: crate::UiState = serde_json::from_str("{}").unwrap();
         assert_eq!(restored.language, Language::En);
-        assert_eq!(saved_language(&serde_json::json!({"language": "zh"})), Some(Language::Zh));
+        assert_eq!(saved_language(&serde_json::json!({"language": "ko"})), Some(Language::Ko));
     }
 
     #[test]
@@ -807,8 +795,8 @@ mod tests {
             let restored: crate::UiState = serde_json::from_str(&serde_json::to_string(&app.ui).unwrap()).unwrap();
             assert_eq!(restored.language, language);
         }
-        app.run("app.language.set", serde_json::json!({"code": "ja"})).unwrap();
-        assert_eq!(app.ui.language, Language::Ja, "`code` is an alias for `language`");
+        app.run("app.language.set", serde_json::json!({"code": "ko"})).unwrap();
+        assert_eq!(app.ui.language, Language::Ko, "`code` is an alias for `language`");
         assert!(app.run("app.language.set", serde_json::json!({})).is_err(), "no language is an error, not a dialog");
         let unknown = app.run("app.language.set", serde_json::json!({"language": "xx"})).unwrap_err().to_string();
         for l in Language::ALL {

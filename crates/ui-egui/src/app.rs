@@ -458,8 +458,8 @@ mod lifecycle_tests {
         let ctx = egui::Context::default();
         let mut app = app();
         app.fonts_ready = true;
-        app.fonts_han = Some(theme::HanOrder::Chinese);
-        app.ui.language = i18n::Language::Ja;
+        app.fonts_han = Some(theme::HanOrder::Japanese);
+        app.ui.language = i18n::Language::En;
         app.synthetic.push_back(vec![key_event(true)]);
         app.synthetic_pending = true;
         let _ = ctx.run_logic(&egui::RawInput::default(), |ctx| app.logic(ctx));

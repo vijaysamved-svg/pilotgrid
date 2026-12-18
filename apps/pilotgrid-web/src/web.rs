@@ -83,7 +83,7 @@ pub fn start() {
                     let browser = pilotgrid_ui_egui::i18n::Language::system();
                     if !matches!(
                         browser,
-                        pilotgrid_ui_egui::i18n::Language::Zh | pilotgrid_ui_egui::i18n::Language::Ja | pilotgrid_ui_egui::i18n::Language::Ko
+                        pilotgrid_ui_egui::i18n::Language::Ko
                     ) {
                         app.ui.language = browser;
                     }
